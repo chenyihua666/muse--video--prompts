@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meta Muse Video Prompts (205) & $0.037/s API Cost Calculator | APIMODELS</title>
+<meta name="description" content="205 real Meta Muse Video prompts from X + interactive $0.037/s batch cost & step-duration calculator, 4-image character lock showcase, and 2,768-call API benchmark.">
+<link rel="canonical" href="https://apimodels.github.io/muse-video-prompts/">
+<meta property="og:title" content="Meta Muse Video Prompts (205) & $0.037/s API Cost Calculator">
+<meta property="og:description" content="Search and copy 205 verbatim Muse Video prompts, play 10s 4-ref character-locked talking clips, and calculate batch savings ($37 vs $157 per 100 ten-second 720p clips).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://apimodels.github.io/muse-video-prompts/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Meta Muse Video Prompts (205) & $0.037/s API Batch Cost Calculator",
+      "datePublished": "2026-11-20",
+      "dateModified": "2026-12-13",
+      "url": "https://apimodels.github.io/muse-video-prompts/",
+      "author": { "@type": "Organization", "name": "APIMODELS", "url": "https://apimodels.app" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does Meta offer a public self-serve Muse Video API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Meta has not opened a public self-serve developer API for Muse Video. Through APIMODELS (apimodels.app), developers and creators can call muse-video via POST /v1/video/generations, browser Playground, or Creator MCP (/mcp) at $0.037 per requested second (4-20s, 720p 16:9 or 9:16, $0.00 on failed tasks) without a Meta account."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Muse Video 4-image character locking and step-duration billing work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pass up to 4 character reference images in images[] ($0.00 surcharge; mutually exclusive with image_url) to keep the same face and outfit across new scenes. Billing uses requested seconds ($0.037/s), while output duration rounds up to exact 5, 6, 8, 10, 15, or 20s steps — requesting 4s bills $0.148 and delivers 5.0s ($0.0296/delivered s)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e4e2dc;--chip:#eeece6;--chip-on:#1d1d1f;--chip-on-ink:#fff;--accent:#2f6fde;--code:#f3f2ee;--media:#e9e7e1;--hi:#eef6ee;--hi-ink:#166534}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141416;--card:#1c1c1f;--ink:#ececee;--muted:#9a9aa2;--line:#2c2c31;--chip:#26262b;--chip-on:#ececee;--chip-on-ink:#141416;--accent:#7aa7ff;--code:#202024;--media:#232327;--hi:#16291d;--hi-ink:#86efac}}
+:root[data-theme="dark"]{--bg:#141416;--card:#1c1c1f;--ink:#ececee;--muted:#9a9aa2;--line:#2c2c31;--chip:#26262b;--chip-on:#ececee;--chip-on-ink:#141416;--accent:#7aa7ff;--code:#202024;--media:#232327;--hi:#16291d;--hi-ink:#86efac}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:25px;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 6px;font-size:14px}
+.top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.ctrl label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.ctrl input[type=range]{width:100%}
+.stat{background:var(--code);border-radius:10px;padding:12px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:20px;font-weight:700;margin-top:2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.stat.win{background:var(--hi);color:var(--hi-ink)}
+.stat.win .k{color:var(--hi-ink);opacity:.85}
+.showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.sc-card{background:var(--code);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.sc-card video{width:100%;aspect-ratio:9/16;max-height:320px;background:#000;border-radius:8px;object-fit:cover}
+.refs{display:flex;gap:6px;align-items:center}
+.refs img{width:42px;height:42px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.sc-meta{font-size:12px;color:var(--muted);line-height:1.45}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin:14px 0 16px}
+input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{border:0;background:var(--chip);color:var(--ink);padding:5px 10px;border-radius:999px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--chip-on);color:var(--chip-on-ink)}
+.chip .n{opacity:.6;margin-left:4px}
+.lbl{font-size:12px;color:var(--muted);margin-right:2px;align-self:center}
+.count{font-size:13px;color:var(--muted);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}
+.media{margin:-16px -16px 12px;background:var(--media);display:flex;justify-content:center;align-items:center;min-height:48px}
+.media img{display:block;max-width:100%;max-height:300px;object-fit:contain}
+.media video{display:block;width:100%;max-height:520px;background:#000}
+.media .ph{color:var(--muted);font-size:13px;padding:14px}
+.title{font-size:16px;font-weight:600;margin:0}
+.tzh{font-size:14px;color:var(--muted);margin:2px 0 0}
+.id{color:var(--muted);font-weight:400;font-size:13px;margin-right:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;font-size:12px;color:var(--muted)}
+.tag{background:var(--chip);padding:1px 8px;border-radius:6px}
+.blk{margin-top:10px}
+.blk .bl{font-size:12px;color:var(--muted);margin:0 0 4px}
+pre{background:var(--code);border-radius:10px;padding:12px;margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:220px;overflow:hidden}
+.card.open pre{max-height:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+button.b{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer}
+button.b.primary{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+.acts a{font-size:13px}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.more{display:block;margin:16px auto 0}
+.theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+@media (max-width:600px){.top{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div>
+    <h1>Meta Muse Video Prompts (205) &amp; $0.037/s API Calculator · Muse Video 提示词库</h1>
+    <p class="sub">205 real Muse Video prompts from X + interactive 720p native-audio batch cost calculator &amp; 4-image character lock demos (30-day production audit: <strong>2,768 calls · 94.5% delivery · p50 116s · $0.00 on failed jobs</strong>).</p>
+    <p class="sub">
+      <a href="https://apimodels.app/models/muse-video"><strong>Try Muse Video Playground ($0.037/s)</strong></a> ·
+      <a href="https://apimodels.app/muse-video-review">2,768-Call Review</a> ·
+      <a href="https://apimodels.app/muse-video-guide">4-Ref Character Guide</a> ·
+      <a href="https://apimodels.app/muse-video-vs-happywan-vs-kling-4">Muse vs HappyWan vs Kling 4.0</a> ·
+      <a href="https://apimodels.app/mcp">Creator MCP (/mcp)</a> ·
+      <a href="https://github.com/apimodels/muse-video-prompts">GitHub Repo</a>
+    </p>
+  </div><button class="theme" id="theme">Dark / Light</button></div>
+
+  <section class="panel" aria-label="Muse Video Batch Cost & Step-Duration Calculator">
+    <h2>1. Interactive Batch Cost &amp; Step-Duration Bonus Calculator · $0.037/秒 批量算账器</h2>
+    <p class="sub">Meta Muse Video bills strictly on <strong>requested integer seconds × $0.037</strong> (4–20s, $0 surcharge for 1–4 character reference images) while rounding output duration <strong>up</strong> to exact <code>5, 6, 8, 10, 15, 20s</code> steps.</p>
+    <div class="calc-grid">
+      <div class="ctrl">
+        <label for="c-clips">Clips in batch 批量条数: <strong id="v-clips">100</strong></label>
+        <input type="range" id="c-clips" min="1" max="500" value="100">
+      </div>
+      <div class="ctrl">
+        <label for="c-sec">Requested seconds/clip 单条请求秒数: <strong id="v-sec">10</strong>s → Delivers 实得 <strong id="v-deliv">10.0</strong>s</label>
+        <input type="range" id="c-sec" min="4" max="20" value="10">
+      </div>
+    </div>
+    <div class="calc-grid">
+      <div class="stat win">
+        <div class="k">Meta Muse Video (720p + Sound + 4 Refs)</div>
+        <div class="v" id="p-muse">$37.00</div>
+        <div class="k" id="p-eff">Effective: $0.0370 / delivered sec</div>
+      </div>
+      <div class="stat">
+        <div class="k">HappyWan 720P (GA $0.10/s · 480P $0.05/s)</div>
+        <div class="v" id="p-hw">$100.00</div>
+        <div class="k" id="p-hw-sub">480P: $50.00 (up to 45s &amp; 1080P edit)</div>
+      </div>
+      <div class="stat">
+        <div class="k">Kling 4.0 720p ($0.157/s · 10 keyframes)</div>
+        <div class="v" id="p-k4">$157.00</div>
+        <div class="k" id="p-save">Muse saves $120.00 (-76.4%)</div>
+      </div>
+      <div class="stat">
+        <div class="k">Seedance 2.5 720p ($0.270/s · 50 refs)</div>
+        <div class="v" id="p-sd">$270.00</div>
+        <div class="k" id="p-sd-save">Muse saves $233.00 (-86.3%)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="First-Party Character-Locked Talking Clips">
+    <h2>2. First-Party 10s Character-Locked Spoken Dialogue Proofs ($0.37/clip, 2 Free Refs)</h2>
+    <p class="sub">Each 720×1280 24fps clip below was generated in a single <code>POST /v1/video/generations</code> call (<code>duration: 10</code>, <code>$0.37</code>) passing 2 character turnaround reference images (<code>images</code>, $0 extra) + 1 quoted English line.</p>
+    <div class="showcase">
+      <div class="sc-card">
+        <video controls playsinline preload="none" poster="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-date/poster.jpg" src="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-date/video.mp4"></video>
+        <div class="refs">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-date/ref-head.jpg" alt="Character headshot ref 1">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-date/ref-turn.jpg" alt="Character turnaround ref 2">
+          <span class="sc-meta"><strong>Cafe Date POV</strong><br>10.0s · 9:16 · $0.37 · 2 refs</span>
+        </div>
+      </div>
+      <div class="sc-card">
+        <video controls playsinline preload="none" poster="https://r2.apimodels.app/assets/muse-cases/20261030-sunset-beach/poster.jpg" src="https://r2.apimodels.app/assets/muse-cases/20261030-sunset-beach/video.mp4"></video>
+        <div class="refs">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-sunset-beach/ref-head.jpg" alt="Character headshot ref 1">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-sunset-beach/ref-turn.jpg" alt="Character turnaround ref 2">
+          <span class="sc-meta"><strong>Sunset Beach Walk</strong><br>10.0s · 9:16 · $0.37 · Waves + Speech</span>
+        </div>
+      </div>
+      <div class="sc-card">
+        <video controls playsinline preload="none" poster="https://r2.apimodels.app/assets/muse-cases/20261030-bookstore/poster.jpg" src="https://r2.apimodels.app/assets/muse-cases/20261030-bookstore/video.mp4"></video>
+        <div class="refs">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-bookstore/ref-head.jpg" alt="Character headshot ref 1">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-bookstore/ref-turn.jpg" alt="Character turnaround ref 2">
+          <span class="sc-meta"><strong>Quiet Bookstore Whisper</strong><br>10.0s · 9:16 · $0.37 · Soft Dialogue</span>
+        </div>
+      </div>
+      <div class="sc-card">
+        <video controls playsinline preload="none" poster="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-terrace-flirt/poster.jpg" src="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-terrace-flirt/video.mp4"></video>
+        <div class="refs">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-terrace-flirt/ref-head.jpg" alt="Character headshot ref 1">
+          <img loading="lazy" src="https://r2.apimodels.app/assets/muse-cases/20261030-cafe-terrace-flirt/ref-turn.jpg" alt="Character turnaround ref 2">
+          <span class="sc-meta"><strong>Outdoor Terrace Dialogue</strong><br>10.0s · 9:16 · $0.37 · Street Ambience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <h2>3. Search &amp; Copy All 205 Creator Prompts from X · 搜索与复制全部 205 条提示词</h2>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Search 搜索：地铁、POV、groove、旗袍、vlog …">
+    <div class="chips" id="cats"></div>
+    <div class="chips" id="more"></div>
+  </div>
+  <p class="count" id="count">Loading 加载中…</p>
+  <div id="list"></div>
+  <footer>Prompts belong to their creators and are quoted in full; X clips are linked from where the creators posted them, not re-hosted. First-party showcase clips are generated on <a href="https://apimodels.app/models/muse-video">apimodels.app</a>. To have a prompt removed or a credit corrected, open an issue on <a href="https://github.com/apimodels/muse-video-prompts/issues">GitHub</a>.</footer>
+</div>
+<script>
+const STEPS = [5, 6, 8, 10, 15, 20];
+function deliveredSec(reqSec) {
+  for (const s of STEPS) { if (reqSec <= s) return s; }
+  return 20;
+}
+function updateCalc() {
+  const clips = +document.getElementById('c-clips').value;
+  const reqSec = +document.getElementById('c-sec').value;
+  const deliv = deliveredSec(reqSec);
+  const muse = clips * reqSec * 0.037;
+  const hw720 = clips * deliv * 0.10;
+  const hw480 = clips * deliv * 0.05;
+  const k4 = clips * deliv * 0.157;
+  const sd = clips * deliv * 0.270;
+  document.getElementById('v-clips').textContent = clips;
+  document.getElementById('v-sec').textContent = reqSec;
+  document.getElementById('v-deliv').textContent = deliv.toFixed(1);
+  document.getElementById('p-muse').textContent = '$' + muse.toFixed(2);
+  document.getElementById('p-eff').textContent = 'Effective: $' + (muse / (clips * deliv)).toFixed(4) + ' / delivered sec' + (deliv > reqSec ? ' (+' + (deliv - reqSec) + 's free step-up!)' : '');
+  document.getElementById('p-hw').textContent = '$' + hw720.toFixed(2);
+  document.getElementById('p-hw-sub').textContent = '480P: $' + hw480.toFixed(2) + ' (up to 45s & 1080P edit)';
+  document.getElementById('p-k4').textContent = '$' + k4.toFixed(2);
+  document.getElementById('p-save').textContent = 'Muse saves $' + (k4 - muse).toFixed(2) + ' (-' + ((1 - muse / k4) * 100).toFixed(1) + '%)';
+  document.getElementById('p-sd').textContent = '$' + sd.toFixed(2);
+  document.getElementById('p-sd-save').textContent = 'Muse saves $' + (sd - muse).toFixed(2) + ' (-' + ((1 - muse / sd) * 100).toFixed(1) + '%)';
+}
+document.getElementById('c-clips').addEventListener('input', updateCalc);
+document.getElementById('c-sec').addEventListener('input', updateCalc);
+updateCalc();
+
+const MEDIA = "video";
+const REPO = "https://github.com/apimodels/muse-video-prompts";
+const st = { q: '', c: 'all', l: 'all', s: 'all', shown: 60 };
+let DATA = [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const sec = s => s == null ? '' : (s >= 60 && Number.isInteger(s / 60) ? s / 60 + ' min' : s + ' s');
+function count(f) { const m = new Map(); DATA.forEach(d => { const v = f(d); m.set(v, (m.get(v) || 0) + 1); }); return [...m].sort((x, y) => y[1] - x[1]); }
+function row(el, key, items, label, show) {
+  el.insertAdjacentHTML('beforeend', (label ? '<span class="lbl">' + label + '</span>' : '') + [['all', DATA.length], ...items].map(([v, n]) =>
+    '<button class="chip" data-k="' + key + '" data-v="' + esc(v) + '" aria-pressed="' + (st[key] === v) + '">' + esc(v === 'all' ? 'All 全部' : (show ? show(v) : v)) + '<span class="n">' + n + '</span></button>').join(''));
+}
+function blocks(d) {
+  const b = [{ label: d.text_alt && d.text_alt.length ? 'Prompt · ' + d.language : 'Prompt', text: d.text }];
+  (d.text_alt || []).forEach(t => b.push({ label: 'Prompt · ' + t.language, text: t.text }));
+  (d.ref_prompts || []).forEach(r => b.push({ label: r.label, text: r.text }));
+  return b;
+}
+function init() {
+  const catName = {}; DATA.forEach(d => { if (d.category) catName[d.category] = d.category_en + ' · ' + d.category_zh; });
+  const cats = []; DATA.forEach(d => { if (d.category && !cats.includes(d.category)) cats.push(d.category); });
+  if (cats.length) row($('#cats'), 'c', cats.map(c => [c, DATA.filter(d => d.category === c).length]), '', v => catName[v]);
+  row($('#more'), 'l', count(d => d.language), 'Language', null);
+  row($('#more'), 's', count(d => d.platform), 'Source', null);
+  render();
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('.chip');
+  if (c) { st[c.dataset.k] = c.dataset.v; st.shown = 60; document.querySelectorAll('.chip[data-k="' + c.dataset.k + '"]').forEach(x => x.setAttribute('aria-pressed', x === c)); render(); return; }
+  if (e.target.id === 'more-btn') { st.shown += 60; render(); return; }
+  const b = e.target.closest('button.b'); if (!b) return;
+  const card = b.closest('.card'); if (!card) return; const d = DATA.find(x => x.id === card.dataset.id);
+  if (b.dataset.act === 'copy') {
+    const t = blocks(d)[+b.dataset.i].text;
+    const done = () => { const o = b.textContent; b.textContent = 'Copied 已复制'; setTimeout(() => b.textContent = o, 1400); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, () => fallback(t, done)); else fallback(t, done);
+  } else if (b.dataset.act === 'play') {
+    const m = card.querySelector('.media');
+    m.innerHTML = '<video controls autoplay playsinline preload="metadata"' + (d.poster_url ? ' poster="' + esc(d.poster_url) + '"' : '') + ' src="' + esc(d.video_url) + '"></video>';
+    b.remove();
+  } else { card.classList.toggle('open'); b.textContent = card.classList.contains('open') ? 'Collapse 收起' : 'Expand 展开'; }
+});
+function fallback(t, done) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+$('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); st.shown = 60; render(); });
+function media(d) {
+  if (MEDIA === 'image' && d.poster_url) return '<div class="media"><a href="' + esc(d.poster_url) + '" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(d.poster_url) + '" alt="' + esc(d.title_en) + '"></a></div>';
+  if (d.poster_url) return '<div class="media"><img loading="lazy" referrerpolicy="no-referrer" src="' + esc(d.poster_url) + '" alt="' + esc(d.title_en) + '"></div>';
+  if (d.video_url) return '<div class="media"><span class="ph">Clip linked below 成片见下方链接</span></div>';
+  return '';
+}
+function card(d) {
+  const bs = blocks(d); const long = bs.some(x => x.text.length > 420) || bs.length > 1;
+  return '<div class="card" data-id="' + d.id + '">' + media(d)
+    + '<p class="title"><span class="id">' + d.id + '</span>' + esc(d.title_en) + '</p>' + (d.title_zh ? '<p class="tzh">' + esc(d.title_zh) + '</p>' : '')
+    + '<div class="meta">' + (d.category ? '<span class="tag">' + esc(d.category_en) + ' · ' + esc(d.category_zh) + '</span>' : '')
+    + '<span class="tag">' + esc(d.language) + '</span><span class="tag">' + d.chars.toLocaleString('en-US') + ' chars</span>'
+    + (d.seconds != null ? '<span class="tag">' + sec(d.seconds) + '</span>' : '') + (d.aspect ? '<span class="tag">' + esc(d.aspect) + '</span>' : '')
+    + (d.needs_reference ? '<span class="tag">reference images 参考图</span>' : '')
+    + (d.prompt_source === 'reconstructed' ? '<span class="tag">reconstructed by apimodels.app 反推</span>' : '')
+    + '<span><a href="' + esc(d.author_url) + '" target="_blank" rel="noopener">' + esc(d.author) + '</a>' + (d.date ? ' · ' + d.date : '') + '</span>'
+    + (d.via ? '<span>found via <a href="' + esc(d.via.url) + '" target="_blank" rel="noopener">' + esc(d.via.name) + '</a></span>' : '') + '</div>'
+    + bs.map((x, i) => '<div class="blk">' + (bs.length > 1 ? '<p class="bl">' + esc(x.label) + '</p>' : '') + '<pre>' + esc(x.text) + '</pre><div class="acts"><button class="b primary" data-act="copy" data-i="' + i + '">Copy 复制</button></div></div>').join('')
+    + '<div class="acts">' + (long ? '<button class="b" data-act="toggle">Expand 展开</button>' : '')
+    + (MEDIA !== 'image' && d.video_url ? '<button class="b" data-act="play">Play clip 播放成片</button>' : '')
+    + '<a href="' + esc(d.url) + '" target="_blank" rel="noopener">Original post 原帖 →</a>'
+    + (d.video_url ? '<a href="' + esc(d.video_url) + '" target="_blank" rel="noopener">Clip file 成片文件 →</a>' : '')
+    + '<a href="' + REPO + '/blob/main/' + esc(d.page) + '" target="_blank" rel="noopener">Page 单页 →</a><a href="' + esc(d.gallery_url) + '" target="_blank" rel="noopener">apimodels.app →</a></div></div>';
+}
+function render() {
+  const out = DATA.filter(d => (st.c === 'all' || d.category === st.c) && (st.l === 'all' || d.language === st.l) && (st.s === 'all' || d.platform === st.s)
+    && (!st.q || [d.id, d.title_en, d.title_zh, d.text, ...(d.text_alt || []).map(t => t.text), d.author, d.category_en, d.category_zh].join(' ').toLowerCase().includes(st.q)));
+  $('#count').textContent = out.length + ' / ' + DATA.length;
+  $('#list').innerHTML = out.length ? out.slice(0, st.shown).map(card).join('') + (out.length > st.shown ? '<button class="b more" id="more-btn">Show more 显示更多 (' + (out.length - st.shown) + ')</button>' : '')
+    : '<p class="empty">No match 没有匹配的提示词</p>';
+}
+$('#theme').addEventListener('click', () => {
+  const r = document.documentElement; const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+});
+fetch('data/prompts.json').then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => { DATA = d; init(); })
+  .catch(err => { $('#count').textContent = ''; $('#list').innerHTML = '<p class="empty">Could not load data/prompts.json (' + esc(err.message) + '). Open this page on GitHub Pages or through a local web server; browsers block it from a file:// address. 无法读取 data/prompts.json：请通过 GitHub Pages 或本地服务器打开本页。</p>'; });
+</script>
+</body>
+</html>
